@@ -1,0 +1,274 @@
+/* ─── LangGraph Section ────────────────────────────────────────── */
+.langgraph {
+  background: var(--bg-base);
+  border-top: 1px solid var(--bg-border);
+}
+
+.langgraph .section-subheading {
+  margin-bottom: var(--space-2xl);
+}
+
+/* ─── Agent Pattern Strip ──────────────────────────────────────── */
+.lg__pattern {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: var(--space-2xl);
+  position: relative;
+}
+
+/* top accent */
+.lg__pattern::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary) 0%,
+    #a78bfa 33%,
+    var(--green) 66%,
+    var(--accent-primary) 100%
+  );
+  opacity: 0.5;
+}
+
+.lg__pattern-item {
+  position: relative;
+  padding: var(--space-lg) var(--space-lg);
+  border-right: 1px solid var(--bg-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background var(--transition-normal);
+}
+
+.lg__pattern-item:last-child {
+  border-right: none;
+}
+
+.lg__pattern-item:hover {
+  background: var(--bg-elevated);
+}
+
+.lg__pattern-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lg__pattern-num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.lg__pattern-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: -0.01em;
+}
+
+.lg__pattern-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* arrow between items — absolute positioned */
+.lg__pattern-arrow {
+  position: absolute;
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Diagram Frame ────────────────────────────────────────────── */
+.lg__frame {
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(0, 170, 255, 0.06),
+    0 0 50px rgba(0, 102, 204, 0.08),
+    0 20px 60px rgba(0, 0, 0, 0.35);
+  margin-bottom: var(--space-2xl);
+  position: relative;
+}
+
+.lg__frame::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a78bfa 40%,
+    #a78bfa 60%,
+    transparent
+  );
+  opacity: 0.55;
+  z-index: 2;
+}
+
+/* ─── Browser Bar ──────────────────────────────────────────────── */
+.lg__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 12px 20px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--bg-border);
+}
+
+.lg__bar-dots {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lg__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: block;
+}
+
+.lg__dot--red    { background: #ff5f57; }
+.lg__dot--yellow { background: #ffbd2e; }
+.lg__dot--green  { background: #28c840; }
+
+.lg__bar-title {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.lg__bar-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a78bfa;
+  background: rgba(167, 139, 250, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 100px;
+  padding: 3px 10px;
+  flex-shrink: 0;
+}
+
+/* ─── Image ────────────────────────────────────────────────────── */
+.lg__img-wrap {
+  /* white bg because the langgraph diagram is a light-mode image */
+  background: #ffffff;
+  padding: var(--space-lg);
+}
+
+.lg__img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Node Type Legend ─────────────────────────────────────────── */
+.lg__legend {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.lg__legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--bg-border);
+  background: var(--bg-surface);
+  transition: border-color var(--transition-normal),
+              transform var(--transition-fast);
+  cursor: default;
+}
+
+.lg__legend-item:hover {
+  transform: translateY(-2px);
+}
+
+.lg__legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.lg__legend-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.lg__legend-hint {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* color dot variants */
+.lg__legend-dot--blue   { background: var(--accent-primary); box-shadow: 0 0 6px rgba(0,170,255,0.5); }
+.lg__legend-dot--green  { background: var(--green);           box-shadow: 0 0 6px rgba(0,217,126,0.4); }
+.lg__legend-dot--purple { background: #a78bfa;                box-shadow: 0 0 6px rgba(167,139,250,0.4); }
+.lg__legend-dot--yellow { background: #ffd166;                box-shadow: 0 0 6px rgba(255,193,7,0.4); }
+
+/* hover border match */
+.lg__legend-item--blue:hover   { border-color: rgba(0,170,255,0.35); }
+.lg__legend-item--green:hover  { border-color: rgba(0,217,126,0.35); }
+.lg__legend-item--purple:hover { border-color: rgba(167,139,250,0.35); }
+.lg__legend-item--yellow:hover { border-color: rgba(255,193,7,0.3); }
+
+/* ─── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .lg__pattern {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lg__pattern-item:nth-child(2) { border-right: none; }
+  .lg__pattern-item:nth-child(1),
+  .lg__pattern-item:nth-child(2) { border-bottom: 1px solid var(--bg-border); }
+  .lg__pattern-arrow { display: none; }
+
+  .lg__legend {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .lg__pattern  { grid-template-columns: 1fr; }
+  .lg__pattern-item { border-right: none; border-bottom: 1px solid var(--bg-border); }
+  .lg__pattern-item:last-child { border-bottom: none; }
+
+  .lg__legend { grid-template-columns: 1fr; }
+  .lg__bar-title { display: none; }
+}

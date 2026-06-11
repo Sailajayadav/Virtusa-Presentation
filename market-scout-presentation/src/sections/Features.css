@@ -1,0 +1,182 @@
+/* ─── Features Section ─────────────────────────────────────────── */
+.features {
+  background: var(--bg-base);
+  border-top: 1px solid var(--bg-border);
+}
+
+/* two-column layout: sticky left label + scrollable card grid */
+.features__inner {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+/* ─── Left Column ──────────────────────────────────────────────── */
+.features__left {
+  position: sticky;
+  top: var(--space-2xl);
+}
+
+.features__left .section-heading {
+  line-height: 1.15;
+  margin-bottom: var(--space-md);
+}
+
+.features__left .section-subheading {
+  margin-bottom: var(--space-xl);
+  font-size: 0.95rem;
+}
+
+/* stat */
+.features__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--accent-primary);
+}
+
+.features__stat-value {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.features__stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ─── Right Column: Card Grid ──────────────────────────────────── */
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* ─── Feature Card ─────────────────────────────────────────────── */
+.features__card {
+  display: grid;
+  grid-template-columns: 32px 36px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-normal),
+              background var(--transition-normal),
+              transform var(--transition-fast);
+  cursor: default;
+}
+
+.features__card:hover {
+  border-color: rgba(0, 170, 255, 0.35);
+  background: rgba(0, 102, 204, 0.04);
+  transform: translateX(4px);
+}
+
+/* wide card spans both columns */
+.features__card--wide {
+  grid-column: span 2;
+}
+
+/* ─── Step Number ──────────────────────────────────────────────── */
+.features__card-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+/* ─── Icon Box ─────────────────────────────────────────────────── */
+.features__card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-glow-soft);
+  border: 1px solid rgba(0, 170, 255, 0.2);
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ─── Text Body ────────────────────────────────────────────────── */
+.features__card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.features__card-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.features__card-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ─── Badge ────────────────────────────────────────────────────── */
+.features__card-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 100px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: var(--accent-glow-soft);
+  color: var(--accent-primary);
+  border: 1px solid rgba(0, 170, 255, 0.2);
+}
+
+/* ─── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .features__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .features__left {
+    position: static;
+  }
+
+  .features__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features__card--wide {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .features__card {
+    grid-template-columns: 24px 32px 1fr;
+  }
+
+  .features__card-badge {
+    display: none;
+  }
+}

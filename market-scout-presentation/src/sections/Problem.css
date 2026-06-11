@@ -1,0 +1,272 @@
+/* ─── Problem Section ──────────────────────────────────────────── */
+.problem {
+  background: var(--bg-base);
+}
+
+.problem .section-subheading {
+  margin-bottom: var(--space-2xl);
+}
+
+/* ─── Grid ─────────────────────────────────────────────────────── */
+.problem__grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  align-items: stretch;
+  margin-bottom: var(--space-xl);
+}
+
+/* ─── Card ─────────────────────────────────────────────────────── */
+.problem__card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.problem__card--bad {
+  border-color: rgba(255, 77, 77, 0.2);
+}
+
+.problem__card--good {
+  border-color: rgba(0, 170, 255, 0.3);
+  background: linear-gradient(
+    145deg,
+    rgba(0, 102, 204, 0.08) 0%,
+    var(--bg-surface) 60%
+  );
+}
+
+/* subtle corner accent for the good card */
+.problem__card--good::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent-primary) 40%,
+    var(--accent-primary) 60%,
+    transparent
+  );
+  opacity: 0.6;
+}
+
+/* glow behind good card */
+.problem__card-glow {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,170,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ─── Card Header ──────────────────────────────────────────────── */
+.problem__card-header {
+  margin-bottom: var(--space-lg);
+}
+
+.problem__badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: var(--space-sm);
+}
+
+.problem__badge--red {
+  background: rgba(255, 77, 77, 0.1);
+  color: #ff7070;
+  border: 1px solid rgba(255, 77, 77, 0.2);
+}
+
+.problem__badge--blue {
+  background: var(--accent-glow-soft);
+  color: var(--accent-primary);
+  border: 1px solid rgba(0, 170, 255, 0.25);
+}
+
+.problem__card-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+/* ─── Steps List ───────────────────────────────────────────────── */
+.problem__steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+  margin-bottom: var(--space-xl);
+}
+
+.problem__step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--bg-border);
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: color var(--transition-fast);
+}
+
+.problem__step:last-child {
+  border-bottom: none;
+}
+
+.problem__step--bad {
+  color: var(--text-secondary);
+}
+
+.problem__step--bad .problem__step-icon {
+  color: rgba(255, 77, 77, 0.55);
+}
+
+.problem__step--good {
+  color: var(--text-primary);
+}
+
+.problem__step--good .problem__step-icon {
+  color: var(--accent-primary);
+}
+
+.problem__step-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: currentColor;
+  background: rgba(128,128,128,0.06);
+  border: 1px solid currentColor;
+}
+
+/* ─── Time Display ─────────────────────────────────────────────── */
+.problem__time {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--bg-border);
+}
+
+.problem__time-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.problem__time-unit {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-bottom: 0.3em;
+}
+
+.problem__time--bad .problem__time-value { color: #ff5555; }
+.problem__time--bad .problem__time-unit  { color: rgba(255, 85, 85, 0.55); }
+
+.problem__time--good .problem__time-value { color: var(--green); }
+.problem__time--good .problem__time-unit  { color: rgba(0, 217, 126, 0.55); }
+
+/* ─── VS Divider ───────────────────────────────────────────────── */
+.problem__vs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 24px;
+}
+
+.problem__vs-line {
+  flex: 1;
+  width: 1px;
+  background: var(--bg-border);
+}
+
+.problem__vs-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+/* ─── Bottom Callout ───────────────────────────────────────────── */
+.problem__callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--accent-glow-soft);
+  border: 1px solid rgba(0, 170, 255, 0.18);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg) var(--space-xl);
+}
+
+.problem__callout-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.problem__callout p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.problem__callout strong {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+/* ─── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .problem__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .problem__vs {
+    flex-direction: row;
+    padding: 0;
+    gap: 12px;
+  }
+
+  .problem__vs-line {
+    flex: 1;
+    width: auto;
+    height: 1px;
+  }
+}

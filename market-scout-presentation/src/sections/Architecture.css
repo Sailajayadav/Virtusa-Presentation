@@ -1,0 +1,226 @@
+/* ─── Architecture Section ─────────────────────────────────────── */
+.architecture {
+  background: var(--bg-base);
+  border-top: 1px solid var(--bg-border);
+}
+
+.architecture .section-subheading {
+  margin-bottom: var(--space-2xl);
+}
+
+/* ─── Diagram Frame ────────────────────────────────────────────── */
+.arch__frame {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  /* outer glow */
+  box-shadow:
+    0 0 0 1px rgba(0, 170, 255, 0.08),
+    0 0 60px rgba(0, 102, 204, 0.10),
+    0 24px 64px rgba(0, 0, 0, 0.4);
+  margin-bottom: var(--space-2xl);
+}
+
+/* top accent line */
+.arch__frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent-primary) 30%,
+    var(--accent-primary) 70%,
+    transparent 100%
+  );
+  opacity: 0.5;
+  z-index: 2;
+}
+
+/* ─── Browser-chrome Top Bar ───────────────────────────────────── */
+.arch__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 12px 20px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--bg-border);
+}
+
+.arch__bar-dots {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.arch__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: block;
+}
+
+.arch__dot--red    { background: #ff5f57; }
+.arch__dot--yellow { background: #ffbd2e; }
+.arch__dot--green  { background: #28c840; }
+
+.arch__bar-title {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.arch__bar-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  background: var(--accent-glow-soft);
+  border: 1px solid rgba(0, 170, 255, 0.2);
+  border-radius: 100px;
+  padding: 3px 10px;
+  flex-shrink: 0;
+}
+
+/* ─── Image Container ──────────────────────────────────────────── */
+.arch__img-wrap {
+  position: relative;
+  padding: var(--space-lg);
+  background: var(--bg-surface);
+}
+
+/* Subtle inner vignette around the image */
+.arch__img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: var(--space-lg);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 40px rgba(5, 13, 26, 0.3);
+  pointer-events: none;
+}
+
+.arch__img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-md);
+  /* prevent the image itself from looking washed out on dark bg */
+  background: #fff;
+}
+
+/* ─── Layer Grid ───────────────────────────────────────────────── */
+.arch__layers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.arch__layers-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.arch__layers-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+/* ─── Individual Layer Pill ────────────────────────────────────── */
+.arch__layer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bg-border);
+  background: var(--bg-surface);
+  transition: border-color var(--transition-normal),
+              background var(--transition-normal),
+              transform var(--transition-fast);
+  cursor: default;
+}
+
+.arch__layer:hover {
+  transform: translateY(-2px);
+}
+
+.arch__layer-num {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.arch__layer-name {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* color variants */
+.arch__layer--accent {
+  border-color: rgba(0, 170, 255, 0.25);
+  background: rgba(0, 102, 204, 0.06);
+}
+.arch__layer--accent .arch__layer-name { color: var(--accent-primary); }
+.arch__layer--accent:hover { border-color: var(--accent-primary); }
+
+.arch__layer--blue {
+  border-color: rgba(0, 170, 255, 0.12);
+}
+.arch__layer--blue .arch__layer-name { color: #7dcfff; }
+.arch__layer--blue:hover { border-color: rgba(0,170,255,0.3); }
+
+.arch__layer--green {
+  border-color: rgba(0, 217, 126, 0.18);
+  background: rgba(0, 217, 126, 0.03);
+}
+.arch__layer--green .arch__layer-name { color: var(--green); }
+.arch__layer--green:hover { border-color: rgba(0, 217, 126, 0.4); }
+
+.arch__layer--purple {
+  border-color: rgba(167, 139, 250, 0.18);
+  background: rgba(167, 139, 250, 0.03);
+}
+.arch__layer--purple .arch__layer-name { color: #a78bfa; }
+.arch__layer--purple:hover { border-color: rgba(167,139,250,0.4); }
+
+.arch__layer--yellow {
+  border-color: rgba(255, 193, 7, 0.18);
+  background: rgba(255, 193, 7, 0.03);
+}
+.arch__layer--yellow .arch__layer-name { color: #ffd166; }
+.arch__layer--yellow:hover { border-color: rgba(255,193,7,0.4); }
+
+.arch__layer--muted .arch__layer-name { color: var(--text-secondary); }
+
+/* ─── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .arch__layers-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .arch__layers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .arch__bar-title { display: none; }
+}

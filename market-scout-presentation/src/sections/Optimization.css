@@ -1,0 +1,272 @@
+/* ─── Optimization Section ─────────────────────────────────────── */
+.optimization {
+  background: var(--bg-base);
+  border-top: 1px solid var(--bg-border);
+}
+
+/* two-column layout: sticky left + scrollable right */
+.optimization__inner {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+/* ─── Left Column ──────────────────────────────────────────────── */
+.optimization__left {
+  position: sticky;
+  top: var(--space-2xl);
+}
+
+.optimization__left .section-heading {
+  line-height: 1.15;
+  margin-bottom: var(--space-md);
+}
+
+.optimization__left .section-subheading {
+  margin-bottom: var(--space-xl);
+  font-size: 0.95rem;
+}
+
+/* stat */
+.optimization__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--accent-primary);
+}
+
+.optimization__stat-value {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.optimization__stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ─── Right Column: Track ──────────────────────────────────────── */
+.optimization__track {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Card Wrapper ─────────────────────────────────────────────── */
+.optimization__card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ─── Connector between cards ──────────────────────────────────── */
+.optimization__connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 28px;
+}
+
+.optimization__connector-line {
+  width: 1px;
+  flex: 1;
+  background: var(--bg-border);
+  position: relative;
+  overflow: hidden;
+}
+
+/* travelling dot — same as Pipeline */
+.optimization__connector-line::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 6px var(--accent-primary);
+  animation: opt-flow 2.4s ease-in-out infinite;
+}
+
+@keyframes opt-flow {
+  0%   { top: -6px; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* stagger the travelling dot per connector */
+.optimization__card:nth-child(2) .optimization__connector-line::after { animation-delay: 0.40s; }
+.optimization__card:nth-child(3) .optimization__connector-line::after { animation-delay: 0.80s; }
+.optimization__card:nth-child(4) .optimization__connector-line::after { animation-delay: 1.20s; }
+.optimization__card:nth-child(5) .optimization__connector-line::after { animation-delay: 1.60s; }
+.optimization__card:nth-child(6) .optimization__connector-line::after { animation-delay: 2.00s; }
+
+/* ─── Card Inner ───────────────────────────────────────────────── */
+.optimization__card-inner {
+  display: grid;
+  grid-template-columns: 32px 36px 1fr auto;
+  align-items: start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-normal),
+              background var(--transition-normal),
+              transform var(--transition-fast);
+  cursor: default;
+}
+
+.optimization__card-inner:hover {
+  border-color: rgba(0, 170, 255, 0.35);
+  background: rgba(0, 102, 204, 0.04);
+  transform: translateX(4px);
+}
+
+/* ─── Step Number ──────────────────────────────────────────────── */
+.optimization__card-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-align: right;
+  padding-top: 2px;
+}
+
+/* ─── Icon ─────────────────────────────────────────────────────── */
+.optimization__card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-glow-soft);
+  border: 1px solid rgba(0, 170, 255, 0.2);
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ─── Body ─────────────────────────────────────────────────────── */
+.optimization__card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.optimization__card-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* ─── Problem / Solution / Impact rows ────────────────────────── */
+.optimization__card-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.optimization__row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.optimization__row-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 100px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.optimization__row-value {
+  color: var(--text-secondary);
+}
+
+/* problem — red tint */
+.optimization__row--problem .optimization__row-label {
+  background: rgba(239, 68, 68, 0.08);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* solution — green tint */
+.optimization__row--solution .optimization__row-label {
+  background: rgba(0, 217, 126, 0.08);
+  color: var(--green, #00d97e);
+  border: 1px solid rgba(0, 217, 126, 0.2);
+}
+
+/* impact — accent tint */
+.optimization__row--impact .optimization__row-label {
+  background: var(--accent-glow-soft);
+  color: var(--accent-primary);
+  border: 1px solid rgba(0, 170, 255, 0.2);
+}
+
+/* ─── Badge ────────────────────────────────────────────────────── */
+.optimization__card-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 100px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: var(--accent-glow-soft);
+  color: var(--accent-primary);
+  border: 1px solid rgba(0, 170, 255, 0.2);
+  align-self: start;
+}
+
+/* ─── Reduced Motion ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .optimization__connector-line::after { animation: none; }
+}
+
+/* ─── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .optimization__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .optimization__left {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .optimization__card-inner {
+    grid-template-columns: 24px 32px 1fr;
+  }
+
+  .optimization__card-badge {
+    display: none;
+  }
+}
