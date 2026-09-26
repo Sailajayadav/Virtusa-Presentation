@@ -10,7 +10,6 @@ import Features from "./sections/Features";
 import Optimization from "./sections/Optimization";
 import Demo from "./sections/Demo";
 import Deployment from "./sections/Deployment";
-import Testing from "./sections/Testing";
 import Results from "./sections/Results";
 import Recap from "./sections/Recap";
 import "./App.css";
@@ -48,7 +47,6 @@ function App() {
       <Optimization />
       <Demo />
       <Deployment />
-      <Testing />
       <Recap />
     </div>
   );
